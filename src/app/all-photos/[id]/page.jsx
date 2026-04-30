@@ -1,0 +1,20 @@
+import React from 'react';
+
+const PhotoDetailsPage = async({params}) => {
+    const {id} = await params;
+    const res = await fetch('https://pixgen-app-nine.vercel.app/data.json')
+    const photos = await res.json();
+     const photo = photos.find(p => p.id ==  id);
+     console.log(photo);
+     
+    
+    
+    return (
+        <div>
+            <h1>{photo.title}</h1>
+            <p>{photo.prompt}</p>
+        </div>
+    );
+};
+
+export default PhotoDetailsPage;
